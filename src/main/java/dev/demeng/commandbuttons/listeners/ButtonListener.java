@@ -60,7 +60,7 @@ public class ButtonListener implements TerminableModule {
         .handler(e -> {
           if (e.getClickedBlock() == null
               || (e.getAction() != Action.RIGHT_CLICK_BLOCK && e.getAction() != Action.PHYSICAL)
-              || (Common.isServerVersionAtLeast(9) && e.getHand() == EquipmentSlot.OFF_HAND)) {
+              || (Common.isServerVersionAtLeast(1, 9) && e.getHand() == EquipmentSlot.OFF_HAND)) {
             return;
           }
 

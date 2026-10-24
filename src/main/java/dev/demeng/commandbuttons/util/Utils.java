@@ -59,6 +59,6 @@ public final class Utils {
 
   private static boolean isAir(Material material) {
     return material == null || material == Material.AIR
-        || (Common.isServerVersionAtLeast(13) && material.isAir());
+        || (Common.isServerVersionAtLeast(1, 13) && material.isAir());
   }
 }

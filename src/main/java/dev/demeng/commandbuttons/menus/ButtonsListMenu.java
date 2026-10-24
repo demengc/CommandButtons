@@ -96,7 +96,7 @@ public class ButtonsListMenu extends PagedMenu {
 
         final Block block = loc.getBlock();
 
-        if (Common.isServerVersionAtLeast(12) && block.getType().isItem()) {
+        if (Common.isServerVersionAtLeast(1, 12) && block.getType().isItem()) {
           stack = new ItemStack(block.getType());
           break;
         } else {
