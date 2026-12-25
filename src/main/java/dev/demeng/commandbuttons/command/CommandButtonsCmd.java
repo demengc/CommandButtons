@@ -152,7 +152,8 @@ public class CommandButtonsCmd {
     new ButtonMenu(i, p, button).open(p);
   }
 
-  @Subcommand("addlocation")
+  // Brigadier literals are case-sensitive, so both spellings must be registered.
+  @Subcommand({"addLocation", "addlocation"})
   @Description("Adds a new location to the command button.")
   @Usage("cb addLocation <buttonId>")
   @CommandPermission("commandbuttons.editor")
@@ -178,7 +179,7 @@ public class CommandButtonsCmd {
         .replace("%id%", button.getId()));
   }
 
-  @Subcommand("removelocation")
+  @Subcommand({"removeLocation", "removelocation"})
   @Description("Removes a location from the command button.")
   @Usage("cb removeLocation <buttonId>")
   @CommandPermission("commandbuttons.editor")
