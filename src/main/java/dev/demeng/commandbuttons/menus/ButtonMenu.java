@@ -32,12 +32,12 @@ import dev.demeng.pluginbase.Time;
 import dev.demeng.pluginbase.Time.DurationFormatter;
 import dev.demeng.pluginbase.input.ChatInputRequest;
 import dev.demeng.pluginbase.item.ItemBuilder;
-import dev.demeng.pluginbase.lib.xseries.XMaterial;
 import dev.demeng.pluginbase.menu.layout.Menu;
 import dev.demeng.pluginbase.menu.model.MenuButton;
 import java.util.ArrayList;
 import java.util.List;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 
@@ -83,14 +83,14 @@ public class ButtonMenu extends Menu {
     lore.add("&e/cb addLocation " + button.getId() + " on a block to add.");
     lore.add("&e/cb removeLocation " + button.getId() + " on a block to remove.");
 
-    addButton(MenuButton.create(10, ItemBuilder.create(XMaterial.COMPASS.parseItem())
+    addButton(MenuButton.create(10, ItemBuilder.create(Material.COMPASS)
         .name("&cLocations")
         .lore(lore)
         .get(), null));
   }
 
   private void addPermissionButton() {
-    addButton(MenuButton.create(12, ItemBuilder.create(XMaterial.PAPER.parseItem())
+    addButton(MenuButton.create(12, ItemBuilder.create(Material.PAPER)
         .name("&cPermission")
         .addLore("&7The permission required to use the button.")
         .addLore("")
@@ -116,7 +116,7 @@ public class ButtonMenu extends Menu {
   }
 
   private void addCooldownTypeButton() {
-    addButton(MenuButton.create(14, ItemBuilder.create(XMaterial.ICE.parseItem())
+    addButton(MenuButton.create(14, ItemBuilder.create(Material.ICE)
         .name("&cCooldown Type")
         .addLore("&7Global cooldowns affect the entire server, while")
         .addLore("&7per-player cooldowns will only apply to the player")
@@ -133,7 +133,7 @@ public class ButtonMenu extends Menu {
   }
 
   private void addCooldownDurationButton() {
-    addButton(MenuButton.create(16, ItemBuilder.create(XMaterial.CLOCK.parseItem())
+    addButton(MenuButton.create(16, ItemBuilder.create(Material.CLOCK)
         .name("&cCooldown Duration")
         .addLore("&7The duration of the cooldown.")
         .addLore("")
@@ -161,7 +161,7 @@ public class ButtonMenu extends Menu {
   }
 
   private void addCostButton() {
-    addButton(MenuButton.create(28, ItemBuilder.create(XMaterial.SUNFLOWER.parseItem())
+    addButton(MenuButton.create(28, ItemBuilder.create(Material.SUNFLOWER)
         .name("&cCost")
         .addLore("&7In-game currency withdrawn per use.")
         .addLore("")
@@ -208,7 +208,7 @@ public class ButtonMenu extends Menu {
     lore.add("&eShift-click to remove the last command.");
     lore.add("&ePress your drop key to clear all commands.");
 
-    addButton(MenuButton.create(30, ItemBuilder.create(XMaterial.COMMAND_BLOCK.parseItem())
+    addButton(MenuButton.create(30, ItemBuilder.create(Material.COMMAND_BLOCK)
         .name("&cCommands")
         .lore(lore)
         .get(), event -> {
@@ -271,7 +271,7 @@ public class ButtonMenu extends Menu {
     lore.add("&eShift-click to remove the last message.");
     lore.add("&ePress your drop key to clear all messages.");
 
-    addButton(MenuButton.create(32, ItemBuilder.create(XMaterial.WRITABLE_BOOK.parseItem())
+    addButton(MenuButton.create(32, ItemBuilder.create(Material.WRITABLE_BOOK)
         .name("&cMessages")
         .lore(lore)
         .get(), event -> {
@@ -312,7 +312,7 @@ public class ButtonMenu extends Menu {
   }
 
   private void addDeleteButton() {
-    addButton(MenuButton.create(34, ItemBuilder.create(XMaterial.RED_DYE.parseItem())
+    addButton(MenuButton.create(34, ItemBuilder.create(Material.RED_DYE)
         .name("&c&lDelete")
         .addLore("")
         .addLore("&6WARNING: This cannot be reversed!")

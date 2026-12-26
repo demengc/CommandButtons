@@ -28,7 +28,6 @@ import dev.demeng.commandbuttons.CommandButtons;
 import dev.demeng.commandbuttons.menus.ButtonMenu;
 import dev.demeng.commandbuttons.menus.ButtonsListMenu;
 import dev.demeng.commandbuttons.model.CommandButton;
-import dev.demeng.commandbuttons.util.Utils;
 import dev.demeng.pluginbase.Common;
 import dev.demeng.pluginbase.lib.lamp.annotation.Command;
 import dev.demeng.pluginbase.lib.lamp.annotation.Description;
@@ -104,7 +103,7 @@ public class CommandButtonsCmd {
 
     final Block targetBlock = p.getTargetBlock(null, 5);
 
-    if (Utils.isAir(targetBlock)) {
+    if (targetBlock.getType().isAir()) {
       Text.tell(p, i.getMessages().getString("no-target-block"));
       return;
     }
@@ -160,7 +159,7 @@ public class CommandButtonsCmd {
 
     final Block targetBlock = p.getTargetBlock(null, 5);
 
-    if (Utils.isAir(targetBlock)) {
+    if (targetBlock.getType().isAir()) {
       Text.tell(p, i.getMessages().getString("no-target-block"));
       return;
     }
@@ -186,7 +185,7 @@ public class CommandButtonsCmd {
 
     final Block targetBlock = p.getTargetBlock(null, 5);
 
-    if (Utils.isAir(targetBlock)) {
+    if (targetBlock.getType().isAir()) {
       Text.tell(p, i.getMessages().getString("no-target-block"));
       return;
     }

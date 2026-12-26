@@ -27,10 +27,7 @@ package dev.demeng.commandbuttons.menus;
 import dev.demeng.commandbuttons.CommandButtons;
 import dev.demeng.commandbuttons.model.CommandButton;
 import dev.demeng.commandbuttons.util.LocationSerializer;
-import dev.demeng.commandbuttons.util.Utils;
-import dev.demeng.pluginbase.Common;
 import dev.demeng.pluginbase.item.ItemBuilder;
-import dev.demeng.pluginbase.lib.xseries.XMaterial;
 import dev.demeng.pluginbase.menu.layout.Menu;
 import dev.demeng.pluginbase.menu.layout.PagedMenu;
 import dev.demeng.pluginbase.menu.model.MenuButton;
@@ -54,25 +51,25 @@ public class ButtonsListMenu extends PagedMenu {
     super(54, "Command Buttons", new Settings() {
       @Override
       public @NotNull MenuButton getPreviousButton() {
-        return MenuButton.create(45, ItemBuilder.create(XMaterial.GREEN_DYE.parseItem())
+        return MenuButton.create(45, ItemBuilder.create(Material.GREEN_DYE)
             .name("&c< Previous Page").get(), null);
       }
 
       @Override
       public @NotNull MenuButton getDummyPreviousButton() {
-        return MenuButton.create(45, ItemBuilder.create(XMaterial.GRAY_DYE.parseItem())
+        return MenuButton.create(45, ItemBuilder.create(Material.GRAY_DYE)
             .name("&7You are on the first page.").get(), null);
       }
 
       @Override
       public @NotNull MenuButton getNextButton() {
-        return MenuButton.create(53, ItemBuilder.create(XMaterial.GREEN_DYE.parseItem())
+        return MenuButton.create(53, ItemBuilder.create(Material.GREEN_DYE)
             .name("&aNext Page >").get(), null);
       }
 
       @Override
       public @NotNull MenuButton getDummyNextButton() {
-        return MenuButton.create(53, ItemBuilder.create(XMaterial.GRAY_DYE.parseItem())
+        return MenuButton.create(53, ItemBuilder.create(Material.GRAY_DYE)
             .name("&7You are on the last page.").get(), null);
       }
 
@@ -90,19 +87,19 @@ public class ButtonsListMenu extends PagedMenu {
       ItemStack stack = new ItemStack(Material.BARRIER);
 
       for (Location loc : button.getLocations()) {
-        if (Utils.isAir(loc.getBlock())) {
+        final Block block = loc.getBlock();
+
+        if (block.getType().isAir()) {
           continue;
         }
 
-        final Block block = loc.getBlock();
-
-        if (Common.isServerVersionAtLeast(1, 12) && block.getType().isItem()) {
+        if (block.getType().isItem()) {
           stack = new ItemStack(block.getType());
           break;
         } else {
           final ItemStack drop = block.getDrops().stream().findFirst().orElse(null);
 
-          if (drop != null && !Utils.isAir(drop)) {
+          if (drop != null) {
             stack = drop;
             break;
           }
@@ -141,7 +138,7 @@ public class ButtonsListMenu extends PagedMenu {
     fill(buttons);
 
     for (Menu page : getPages()) {
-      page.setRow(5, XMaterial.BLACK_STAINED_GLASS_PANE.parseItem());
+      page.setRow(5, new ItemStack(Material.BLACK_STAINED_GLASS_PANE));
     }
   }
 }

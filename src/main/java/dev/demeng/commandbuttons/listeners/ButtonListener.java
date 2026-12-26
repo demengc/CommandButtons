@@ -26,18 +26,17 @@ package dev.demeng.commandbuttons.listeners;
 
 import dev.demeng.commandbuttons.CommandButtons;
 import dev.demeng.commandbuttons.model.CommandButton;
-import dev.demeng.pluginbase.Common;
 import dev.demeng.pluginbase.Events;
+import dev.demeng.pluginbase.cooldown.Cooldown;
+import dev.demeng.pluginbase.cooldown.CooldownMap;
 import dev.demeng.pluginbase.terminable.TerminableConsumer;
 import dev.demeng.pluginbase.terminable.module.TerminableModule;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 import lombok.RequiredArgsConstructor;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.jetbrains.annotations.NotNull;
 
@@ -47,11 +46,9 @@ import org.jetbrains.annotations.NotNull;
 @RequiredArgsConstructor
 public class ButtonListener implements TerminableModule {
 
-  // The button interaction timeout, in milliseconds.
-  private static final int TIMEOUT = 500;
-
   private final CommandButtons i;
-  private final Map<Player, Long> lastInteracted = new HashMap<>();
+  private final CooldownMap<UUID> interactionTimeouts =
+      CooldownMap.create(Cooldown.of(500, TimeUnit.MILLISECONDS));
 
   @Override
   public void setup(@NotNull TerminableConsumer consumer) {
@@ -60,7 +57,7 @@ public class ButtonListener implements TerminableModule {
         .handler(e -> {
           if (e.getClickedBlock() == null
               || (e.getAction() != Action.RIGHT_CLICK_BLOCK && e.getAction() != Action.PHYSICAL)
-              || (Common.isServerVersionAtLeast(1, 9) && e.getHand() == EquipmentSlot.OFF_HAND)) {
+              || e.getHand() == EquipmentSlot.OFF_HAND) {
             return;
           }
 
@@ -71,13 +68,10 @@ public class ButtonListener implements TerminableModule {
             return;
           }
 
-          if (lastInteracted.getOrDefault(e.getPlayer(), 0L) + TIMEOUT
-              >= System.currentTimeMillis()) {
+          if (!interactionTimeouts.test(e.getPlayer().getUniqueId())) {
             e.setCancelled(true);
             return;
           }
-
-          lastInteracted.put(e.getPlayer(), System.currentTimeMillis());
 
           final boolean success = button.use(e.getPlayer());
 
@@ -96,10 +90,6 @@ public class ButtonListener implements TerminableModule {
           // Cancel interaction if unsuccessful.
           e.setCancelled(true);
         })
-        .bindWith(consumer);
-
-    Events.subscribe(PlayerQuitEvent.class, EventPriority.MONITOR)
-        .handler(e -> lastInteracted.remove(e.getPlayer()))
         .bindWith(consumer);
   }
 }
